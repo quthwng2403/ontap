@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Trắc Nghiệm An Ninh Mạng (187 Câu)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --error: #ef4444;
+      --warning: #f59e0b;
+    }
+    html.light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #16a34a;
+      --error: #dc2626;
+      --warning: #d97706;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 76px;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .between { justify-content: space-between; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+    }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .btn-danger-outline {
+      border-color: var(--error);
+      color: var(--error);
+      background: transparent;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .stat-label { font-size: 11px; color: var(--muted); }
+    .stat-val { font-size: 14px; font-weight: 700; margin-top: 2px; }
+    .badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .topic-text { font-size: 12px; color: var(--muted); }
+    .q-title { font-size: 16px; font-weight: 700; margin: 12px 0 14px; line-height: 1.5; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--card-2);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      min-height: 48px;
+    }
+    .opt-btn.selected { border-color: var(--primary); background: rgba(59,130,246,0.14); }
+    .opt-btn.correct { border-color: var(--success); background: rgba(34,197,94,0.15); }
+    .opt-btn.wrong { border-color: var(--error); background: rgba(239,68,68,0.15); }
+    .opt-letter {
+      width: 26px; height: 26px; flex-shrink: 0;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; color: var(--muted);
+    }
+    .opt-btn.selected .opt-letter { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .opt-btn.correct .opt-letter { background: var(--success); color: #fff; border-color: var(--success); }
+    .opt-btn.wrong .opt-letter { background: var(--error); color: #fff; border-color: var(--error); }
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+    .feedback.ok { border-color: var(--success); color: var(--success); background: rgba(34,197,94,0.12); }
+    .feedback.bad { border-color: var(--error); color: var(--error); background: rgba(239,68,68,0.12); }
+    .feedback.warn { border-color: var(--warning); color: var(--warning); background: rgba(245,158,11,0.12); }
+
+    .layout { display: grid; grid-template-columns: 1fr 300px; gap: 12px; align-items: start; }
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      max-height: 300px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+    @media (max-width: 820px) {
+      .q-grid { grid-template-columns: repeat(8, 1fr); max-height: 220px; }
+    }
+    .q-dot {
+      position: relative;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .q-dot.cur { outline: 2px solid var(--primary); outline-offset: 1px; color: var(--text); }
+    .q-dot.ok { background: var(--success); color: #fff; border-color: var(--success); }
+    .q-dot.bad { background: var(--error); color: #fff; border-color: var(--error); }
+    .q-dot.picked { background: var(--warning); color: #000; border-color: var(--warning); }
+    .bm-pin {
+      position: absolute; top: -3px; right: -3px;
+      width: 8px; height: 8px; border-radius: 50%; background: var(--warning);
+    }
+
+    /* Sticky bottom bar for mobile */
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      z-index: 30;
+    }
+    .bottom-bar-inner {
+      max-width: 960px; width: 100%; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(0,0,0,0.65);
+      display: flex; align-items: center; justify-content: center; padding: 12px;
+    }
+    .modal-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; max-width: 640px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 16px;
+    }
+    .hidden { display: none !important; }
+    input[type="text"], select {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+    .topics-box {
+      max-height: 210px; overflow-y: auto;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: var(--card-2); padding: 8px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+    @media (max-width: 560px) { .mode-grid { grid-template-columns: 1fr; } }
+    .mode-card {
+      text-align: left; padding: 10px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--card-2); color: var(--text); cursor: pointer;
+    }
+    .mode-card.active { border-color: var(--primary); background: rgba(59,130,246,0.14); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="card row between">
+      <div>
+        <div style="font-weight:800;font-size:15px;">Ôn Trắc Nghiệm An Ninh Mạng</div>
+        <div style="font-size:12px;color:var(--muted);">187 câu • 18 chuyên đề • Dùng offline trên điện thoại</div>
+      </div>
+      <div class="row">
+        <button class="btn" onclick="toggleTheme()" id="btn-theme" title="Đổi giao diện Sáng/Tối">☀️</button>
+        <button class="btn btn-primary" onclick="setView('quiz')" id="nav-quiz">Làm bài</button>
+        <button class="btn" onclick="setView('bank')" id="nav-bank">Tra cứu</button>
+        <button class="btn btn-primary" onclick="openSetupModal()">⚙ Đề thi</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div id="stats-strip" class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">Chế độ</div>
+        <div class="stat-val" id="stat-mode">Ôn tập</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Tiến độ</div>
+        <div class="stat-val" id="stat-progress">0 / 187</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Đúng / Sai</div>
+        <div class="stat-val">
+          <span id="stat-correct" style="color:var(--success)">0</span> /
+          <span id="stat-wrong" style="color:var(--error)">0</span>
+        </div>
+      </div>
+      <div class="stat-box row between">
+        <div>
+          <div class="stat-label">Chuỗi • Tỷ lệ</div>
+          <div class="stat-val"><span id="stat-streak">0</span>🔥 • <span id="stat-accuracy">0%</span></div>
+        </div>
+        <button class="btn" style="padding:4px 8px;min-height:28px;font-size:11px;" onclick="resetSession()">Reset</button>
+      </div>
+    </div>
+
+    <!-- Quiz View -->
+    <div id="view-quiz" class="layout">
+      <div>
+        <div id="exam-result-banner" class="card hidden" style="margin-bottom:10px;">
+          <div class="row between">
+            <div>
+              <div style="font-size:11px;color:var(--muted);font-weight:700;">KẾT QUẢ BÀI THI</div>
+              <div id="exam-score-text" style="font-size:18px;font-weight:800;margin-top:2px;">0 / 0</div>
+            </div>
+            <div class="row">
+              <button class="btn btn-danger-outline" onclick="filterWrongAfterExam()">Ôn câu sai</button>
+              <button class="btn btn-primary" onclick="startQuiz()">Thi lại</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row between" style="padding-bottom:10px;border-bottom:1px solid var(--border);">
+            <div class="row">
+              <span class="badge" id="q-badge">Câu 1 / 187</span>
+              <span class="topic-text" id="q-topic">Chủ đề</span>
+            </div>
+            <div class="row">
+              <button class="btn" style="padding:4px 9px;min-height:30px;font-size:12px;" onclick="toggleBookmark()" id="btn-bookmark">☆ Lưu</button>
+              <span class="topic-text" id="q-orig-num">#1</span>
+            </div>
+          </div>
+
+          <div class="q-title" id="q-text"></div>
+
+          <div id="options-container" class="options"></div>
+
+          <div id="flashcard-container" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+            <button id="btn-flashcard-reveal" class="btn btn-primary" style="width:100%;padding:14px;" onclick="revealFlashcard()">Chạm để hiện đáp án đúng</button>
+            <div id="flashcard-answer" class="hidden" style="border:1.5px solid var(--success);border-radius:12px;padding:12px;background:rgba(34,197,94,0.1);">
+              <div style="font-size:11px;font-weight:700;color:var(--success);">ĐÁP ÁN ĐÚNG</div>
+              <div id="flashcard-answer-text" style="font-size:15px;font-weight:700;margin:6px 0 10px;"></div>
+              <div class="row">
+                <button class="btn" style="flex:1;border-color:var(--success);color:var(--success);" onclick="markFlashcard(true)">✓ Đã nhớ</button>
+                <button class="btn" style="flex:1;border-color:var(--error);color:var(--error);" onclick="markFlashcard(false)">✗ Chưa nhớ</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="q-feedback" class="feedback hidden"></div>
+
+          <div class="row between" style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);">
+            <label class="row" style="font-size:12px;color:var(--muted);cursor:pointer;">
+              <input type="checkbox" id="chk-auto-next" /> Tự chuyển câu khi đúng
+            </label>
+            <button id="btn-submit-exam" class="btn btn-success hidden" onclick="submitExam()">Nộp bài thi</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigator Panel -->
+      <div class="card">
+        <div class="row between">
+          <div style="font-weight:700;font-size:14px;">Danh sách câu</div>
+          <div id="nav-summary" style="font-size:12px;color:var(--muted);">0/187</div>
+        </div>
+        <div id="question-grid" class="q-grid"></div>
+        <div class="row" style="margin-top:12px;">
+          <button class="btn" style="flex:1;font-size:12px;" onclick="practiceWrongPool()">Ôn câu sai (<span id="wrong-pool-count">0</span>)</button>
+          <button class="btn" style="flex:1;font-size:12px;" onclick="practiceBookmarkedPool()">Đã lưu (<span id="bookmark-pool-count">0</span>)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Bank View -->
+    <div id="view-bank" class="hidden">
+      <div class="card" style="margin-bottom:10px;display:flex;flex-direction:column;gap:8px;">
+        <input id="bank-search" type="text" placeholder="Tìm câu hỏi, đáp án hoặc số câu (vd: CIA, Zero Trust, 80)..." oninput="renderBank()" style="width:100%;" />
+        <div class="row between">
+          <select id="bank-topic-filter" onchange="renderBank()" style="flex:1;min-width:180px;">
+            <option value="ALL">Tất cả 18 chuyên đề</option>
+          </select>
+          <label class="row" style="font-size:12px;cursor:pointer;">
+            <input type="checkbox" id="bank-hide-answer" onchange="renderBank()" /> Ẩn đáp án
+          </label>
+        </div>
+      </div>
+      <div id="bank-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Bar -->
+  <div id="bottom-bar" class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <button class="btn" id="btn-prev" onclick="prevQuestion()" style="flex:1;">← Trước</button>
+      <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" style="flex:1;">Tiếp →</button>
+    </div>
+  </div>
+
+  <!-- Setup Modal -->
+  <div id="setup-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="row between" style="padding-bottom:10px;border-bottom:1px solid var(--border);">
+        <div style="font-weight:800;font-size:15px;">Cấu hình bài ôn / thi thử</div>
+        <button class="btn" style="padding:4px 10px;min-height:30px;" onclick="closeSetupModal()">Đóng</button>
+      </div>
+
+      <div class="mode-grid">
+        <button class="mode-card" id="setup-mode-practice" onclick="selectSetupMode('practice')">
+          <div style="font-size:13px;font-weight:700;">1. Ôn tập</div>
+          <div style="font-size:11px;color:var(--muted);">Chấm ngay sau khi chọn</div>
+        </button>
+        <button class="mode-card" id="setup-mode-exam" onclick="selectSetupMode('exam')">
+          <div style="font-size:13px;font-weight:700;">2. Thi thử</div>
+          <div style="font-size:11px;color:var(--muted);">Làm hết rồi nộp bài</div>
+        </button>
+        <button class="mode-card" id="setup-mode-flashcard" onclick="selectSetupMode('flashcard')">
+          <div style="font-size:13px;font-weight:700;">3. Flashcard</div>
+          <div style="font-size:11px;color:var(--muted);">Lật xem đáp án nhanh</div>
+        </button>
+      </div>
+
+      <div class="row" style="margin-bottom:10px;">
+        <select id="setup-count" style="flex:1;">
+          <option value="all">Tất cả câu đã chọn</option>
+          <option value="20">20 câu ngẫu nhiên</option>
+          <option value="30">30 câu ngẫu nhiên</option>
+          <option value="50">50 câu ngẫu nhiên</option>
+          <option value="100">100 câu ngẫu nhiên</option>
+        </select>
+      </div>
+
+      <div class="row" style="margin-bottom:12px;font-size:13px;">
+        <label class="row" style="cursor:pointer;"><input type="checkbox" id="setup-shuffle-q" checked /> Trộn câu hỏi</label>
+        <label class="row" style="cursor:pointer;"><input type="checkbox" id="setup-shuffle-opt" checked /> Trộn đáp án</label>
+      </div>
+
+      <div class="row between" style="margin-bottom:6px;">
+        <span style="font-size:13px;font-weight:700;">Chuyên đề</span>
+        <div class="row">
+          <button class="btn" style="padding:3px 8px;min-height:26px;font-size:11px;" onclick="toggleAllTopics(true)">Chọn hết</button>
+          <button class="btn" style="padding:3px 8px;min-height:26px;font-size:11px;" onclick="toggleAllTopics(false)">Bỏ hết</button>
+        </div>
+      </div>
+      <div id="setup-topics-list" class="topics-box"></div>
+
+      <div class="row" style="margin-top:14px;justify-content:flex-end;">
+        <button class="btn" onclick="closeSetupModal()">Hủy</button>
+        <button class="btn btn-primary" onclick="applySetupAndStart()">Bắt đầu</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOPICS = [
+      "Fundamentals of Security",
+      "Fundamentals of Network Security",
+      "Network Security Threats",
+      "Network Design Considerations",
+      "Firewall Fundamentals",
+      "Firewall Implementation",
+      "Firewall Deployment",
+      "Configuring Firewalls",
+      "VPN Fundamentals",
+      "VPN Management",
+      "VPN Technologies",
+      "VPN Implementation",
+      "Firewall Security Management",
+      "Best Practices for Network Security Management",
+      "Emerging Technology & Regulatory Considerations",
+      "Ethical Hacking Overview",
+      "Network and Computer Attacks",
+      "Network Protection Systems"
+    ];
+
+    const RAW_QUESTIONS = [
+      [1,0,"Ba thành phần của mô hình CIA là gì?",["Tính bí mật (Confidentiality), Tính toàn vẹn (Integrity), Tính trách nhiệm (Accountability)","Tính bí mật (Confidentiality), Tính toàn vẹn (Integrity), Tính sẵn sàng (Availability)","Kiểm soát (Control), Tính toàn vẹn (Integrity), Xác thực (Authentication)","Tính bí mật (Confidentiality), Định danh (Identity), Ủy quyền (Authorization)"],1],
+      [2,0,"Định nghĩa tính bí mật (confidentiality) trong bối cảnh mô hình CIA.",["Đảm bảo thông tin chính xác và không bị thay đổi","Đảm bảo thông tin chỉ có thể được truy cập bởi những người dùng được ủy quyền","Đảm bảo các hệ thống và mạng luôn sẵn sàng khi cần thiết","Đảm bảo các hành động và sự kiện không thể bị phủ nhận"],1],
+      [3,0,"Tính toàn vẹn dữ liệu là gì và làm thế nào để đảm bảo tính toàn vẹn đó?",["Đảm bảo dữ liệu chỉ có thể truy cập được bởi người dùng được ủy quyền, đạt được thông qua mã hóa","Đảm bảo dữ liệu luôn chính xác và không bị thay đổi, đạt được thông qua mã kiểm tra và băm","Đảm bảo dữ liệu luôn sẵn sàng khi cần, đạt được thông qua dự phòng và sao lưu","Đảm bảo dữ liệu không thể bị phủ nhận, đạt được thông qua chữ ký số và ghi nhật ký"],1],
+      [4,0,"Giải thích khái niệm tính sẵn sàng (availability) trong an toàn thông tin.",["Đảm bảo dữ liệu chỉ có thể được truy cập bởi những người dùng được ủy quyền","Đảm bảo dữ liệu luôn chính xác và không bị thay đổi","Đảm bảo các hệ thống và mạng luôn hoạt động và có thể truy cập được khi cần thiết","Đảm bảo các hành động và sự kiện không thể bị chối bỏ"],2],
+      [5,0,"Chống chối bỏ (non-repudiation) là gì và tại sao nó lại quan trọng?",["Đảm bảo dữ liệu chỉ có thể được truy cập bởi những người dùng được ủy quyền, duy trì tính bảo mật","Đảm bảo dữ liệu luôn chính xác và không bị thay đổi, duy trì tính toàn vẹn","Đảm bảo các hành động hoặc sự kiện không thể bị chối bỏ, yếu tố then chốt để xác định trách nhiệm và xây dựng lòng tin","Đảm bảo các hệ thống và mạng luôn hoạt động và có thể truy cập được khi cần thiết"],2],
+      [6,0,"Sự khác biệt giữa xác thực (authentication) và ủy quyền (authorization) là gì?",["Xác thực giúp kiểm chứng danh tính của người dùng hoặc hệ thống; ủy quyền xác định những hành động mà họ được phép thực hiện.","Xác thực đảm bảo dữ liệu luôn chính xác và không bị thay đổi; ủy quyền theo dõi các hoạt động của người dùng phục vụ mục đích kiểm tra (audit).","Xác thực mã hóa dữ liệu để đảm bảo chỉ những người dùng được ủy quyền mới có thể truy cập; ủy quyền đảm bảo các hệ thống luôn hoạt động và có thể truy cập được.","Xác thực đảm bảo các hành động và sự kiện không thể bị phủ nhận; ủy quyền đảm bảo dữ liệu luôn sẵn sàng khi cần thiết."],0],
+      [7,0,"Định nghĩa về an toàn thông tin.",["Bảo vệ các hệ thống lưu trữ và xử lý dữ liệu quan trọng.","Bảo vệ dữ liệu khỏi sự truy cập, sửa đổi, gián đoạn, tiết lộ, làm hỏng hoặc phá hủy trái phép.","Đảm bảo các tài nguyên luôn sẵn sàng truy cập và hoạt động tốt khi cần thiết.","Xác minh danh tính của người dùng hoặc hệ thống."],1],
+      [8,0,"Bảo mật hệ thống thông tin bao gồm những gì?",["Bảo vệ dữ liệu khỏi sự truy cập, sửa đổi, gián đoạn, tiết lộ, làm hỏng hoặc phá hủy trái phép.","Đảm bảo các hệ thống luôn hoạt động và có thể truy cập được.","Xác minh danh tính của người dùng hoặc hệ thống.","Theo dõi các hoạt động của người dùng và việc sử dụng tài nguyên phục vụ mục đích kiểm tra, đánh giá (auditing)."],0],
+      [9,0,"Những thách thức chính mà các chuyên gia an ninh mạng phải đối mặt là gì?",["Cân bằng giữa tính bảo mật và tính tiện dụng.","Đảm bảo các hệ thống luôn hoạt động và có thể truy cập được.","Xác minh danh tính của người dùng hoặc hệ thống.","Bảo vệ dữ liệu khỏi sự truy cập và sửa đổi trái phép."],0],
+      [10,0,"Tại sao việc cân bằng giữa bảo mật và khả năng sử dụng lại quan trọng trong an ninh mạng?",["Để đảm bảo dữ liệu luôn chính xác và không bị thay đổi.","Để bảo vệ các hệ thống khỏi sự truy cập và sửa đổi trái phép.","Để ngăn chặn các vụ rò rỉ dữ liệu gây tốn kém và đảm bảo tuân thủ các quy định.","Để duy trì sự bảo vệ hiệu quả, đồng thời cho phép người dùng truy cập và thực hiện các thao tác một cách thuận tiện."],3],
+      [11,0,"Hãy đưa ra một ví dụ về biện pháp kiểm soát an ninh mạng tính phòng ngừa.",["Hệ thống phát hiện xâm nhập (IDS)","Đào tạo nâng cao nhận thức về an ninh","Mã hóa dữ liệu","Tường lửa"],3],
+      [12,0,"Kiểm soát phát hiện (detective control) là gì và nó hoạt động như thế nào?",["Nó ngăn chặn các sự cố bằng cách đóng vai trò như một rào cản chống lại sự truy cập trái phép.","Nó ngăn ngừa các sự cố thông qua các biển cảnh báo và thông báo.","Nó xác định các sự cố sau khi chúng đã xảy ra thông qua việc giám sát và phân tích các hoạt động.","Nó khắc phục các vấn đề sau khi sự cố xảy ra thông qua các quy trình phục hồi và khôi phục."],2],
+      [13,0,"Giải thích mục đích của các biện pháp kiểm soát khắc phục (corrective controls) trong an ninh mạng.",["Ngăn chặn các sự cố bằng cách đóng vai trò như một rào cản chống lại sự truy cập trái phép.","Hạn chế xảy ra sự cố thông qua các biển cảnh báo và thông báo.","Xác định các sự cố sau khi chúng đã xảy ra và giảm thiểu tác động của chúng.","Theo dõi hoạt động của người dùng và việc sử dụng tài nguyên phục vụ mục đích kiểm tra, đánh giá (auditing)."],2],
+      [14,0,"Mô hình Zero Trust là gì và các nguyên tắc cốt lõi của nó bao gồm những gì?",["Mô hình này mặc định tin tưởng tất cả mọi người; các nguyên tắc cốt lõi bao gồm tính bảo mật, tính toàn vẹn và tính sẵn sàng.","Mô hình này mặc định không tin tưởng bất kỳ ai; các nguyên tắc cốt lõi bao gồm đặc quyền tối thiểu, xác minh và giám sát liên tục.","Mô hình này mặc định không tin tưởng bất kỳ ai; các nguyên tắc cốt lõi bao gồm mã hóa, xác thực và ủy quyền.","Mô hình này mặc định tin tưởng tất cả mọi người; các nguyên tắc cốt lõi bao gồm tính chống chối bỏ, trách nhiệm giải trình và kiểm tra, đánh giá (auditing)."],1],
+      [15,0,"Khung mô hình AAA tăng cường bảo mật như thế nào?",["Bằng cách đảm bảo dữ liệu luôn chính xác và không bị thay đổi.","Bằng cách xác minh danh tính của người dùng hoặc hệ thống.","Bằng cách xác định các quyền dựa trên danh tính.","Bằng cách theo dõi các hoạt động của người dùng và việc sử dụng tài nguyên cho mục đích kiểm tra, đánh giá (auditing)."],2],
+      [16,0,"Các biện pháp kiểm soát quản lý đóng vai trò gì trong an ninh mạng?",["Đảm bảo các hệ thống và mạng luôn hoạt động và có thể truy cập được.","Thực thi các chính sách và quy trình nhằm định hướng cho các hoạt động bảo mật.","Xác minh danh tính của người dùng hoặc hệ thống.","Theo dõi các hoạt động của người dùng và việc sử dụng tài nguyên phục vụ mục đích kiểm tra, đánh giá (auditing)."],1],
+      [17,0,"Các biện pháp kiểm soát vật lý trong bối cảnh an toàn thông tin là gì?",["Chúng đảm bảo dữ liệu luôn chính xác và không bị thay đổi.","Chúng theo dõi các hoạt động của người dùng và việc sử dụng tài nguyên phục vụ mục đích kiểm tra, đánh giá (auditing).","Chúng thiết lập các rào cản vật lý để bảo vệ các tài sản như máy chủ và trung tâm dữ liệu.","Chúng xác minh danh tính của người dùng hoặc hệ thống."],2],
+      [18,0,"Tại sao độ phức tạp của mật khẩu lại quan trọng đối với bảo mật?",["Để đảm bảo dữ liệu luôn chính xác và không bị thay đổi.","Để thiết lập các rào cản vật lý nhằm bảo vệ tài sản.","Để ngăn chặn truy cập trái phép và giảm thiểu các cuộc tấn công bẻ khóa mật khẩu.","Để theo dõi hoạt động của người dùng và việc sử dụng tài nguyên phục vụ mục đích kiểm tra, đánh giá (auditing)."],2],
+      [19,0,"Trong an ninh mạng, \"các biện pháp kiểm soát bù trừ\" (compensating controls) có nghĩa là gì?",["Các biện pháp ngăn chặn sự cố bằng cách đóng vai trò như một rào cản chống lại sự truy cập trái phép.","Các biện pháp bảo mật bổ sung cung cấp sự bảo vệ thay thế khi các biện pháp kiểm soát chính không khả thi.","Các biện pháp theo dõi hoạt động của người dùng và việc sử dụng tài nguyên phục vụ mục đích kiểm tra, đánh giá (auditing).","Các biện pháp đảm bảo dữ liệu luôn chính xác và không bị thay đổi."],1],
+      [20,0,"Hãy giải thích tầm quan trọng của các chính sách bảo mật trong một tổ chức?",["Các chính sách này ngăn ngừa sự cố bằng cách đóng vai trò như một rào cản chống lại sự truy cập trái phép.","Các chính sách này ngăn chặn sự cố thông qua các biển cảnh báo và thông báo.","Các chính sách này cung cấp các hướng dẫn và tiêu chuẩn nhằm định hướng hành vi và đảm bảo sự tuân thủ.","Các chính sách này theo dõi hoạt động của người dùng và việc sử dụng tài nguyên phục vụ cho mục đích kiểm tra, đánh giá (auditing)."],2],
+      [21,0,"Mục tiêu chính của mô hình Zero Trust là gì?",["Giả định rằng mọi người đều được tin tưởng theo mặc định, nhằm đảm bảo khả năng truy cập dễ dàng vào các tài nguyên.","Áp dụng các tiêu chuẩn mã hóa nghiêm ngặt để bảo vệ dữ liệu.","Giả định rằng không ai được tin tưởng theo mặc định, đồng thời liên tục xác minh và bảo mật quyền truy cập.","Cung cấp cơ chế kiểm tra toàn diện đối với các hoạt động của người dùng và việc sử dụng tài nguyên."],2],
+      [22,0,"Các hệ thống phát hiện xâm nhập (IDS) góp phần vào công tác bảo mật như thế nào?",["Bằng cách ngăn chặn các sự cố thông qua các rào cản vật lý và kiểm soát truy cập.","Bằng cách ngăn ngừa các sự cố thông qua các biển cảnh báo và thông báo.","Bằng cách xác định các hoạt động đáng ngờ và các mối đe dọa tiềm ẩn theo thời gian thực.","Bằng cách theo dõi hoạt động của người dùng và việc sử dụng tài nguyên cho mục đích kiểm tra, đánh giá (auditing)."],2],
+      [23,1,"Phát biểu nào sau đây mô tả chính xác nguyên tắc đặc quyền tối thiểu (principle of least privilege)?",["Cho phép người dùng chỉ truy cập vào các mục nằm trong gói thanh toán của họ","Cho phép người dùng truy cập vào các mục chỉ trong khung giờ làm việc theo lịch trình thông thường của họ","Chỉ phát triển bản vá lỗi sau khi lỗ hổng bảo mật đã được phát hiện và công bố rộng rãi","Chỉ cho phép người dùng truy cập vào những gì cần thiết cho các trách nhiệm công việc của họ"],3],
+      [24,1,"Phát biểu nào sau đây mô tả chính xác nhất khái niệm rủi ro?",["Nội dung không được bảo mật trên mạng, có thể bị lợi dụng để truy cập vào mạng đó","Bề mặt tiếp xúc xuất hiện khi một mạng đang hoạt động, mà tin tặc có thể tận dụng để truy cập","Giải pháp kết hợp những phương án tối ưu nhất cho một mạng cụ thể","Khả năng một mối đe dọa sẽ khai thác lỗ hổng bảo mật trên mạng"],3],
+      [25,1,"Đặc điểm quan trọng nhất của một mục tiêu bảo mật hiệu quả là gì?",["Mục tiêu đó không tốn kém.","Mục tiêu đó khả thi với các công nghệ hiện đang được triển khai.","Mục tiêu đó được ghi lại bằng văn bản.","Mục tiêu đó được tất cả nhân sự phê duyệt."],2],
+      [26,1,"Phát biểu nào sau đây là đúng về bảo mật mạng?",["Việc sử dụng một khuôn khổ (framework) đảm bảo sự thành công trong việc bảo mật mạng.","Bảo mật mạng bao gồm các yếu tố ngăn chặn sự truy cập và hành động không mong muốn.","Việc áp dụng các bản sửa lỗi mới nhất cho bất kỳ cấu trúc mạng nào cũng đều dễ dàng.","Bảo mật mạng thường có thể được đảm bảo mà không cần tốn kém chi phí."],1],
+      [27,1,"Mối quan ngại chính về bảo mật đối với các kết nối không dây là gì?",["Tính dư thừa (Redundancy)","Phạm vi tín hiệu","Hỗ trợ IPv6","Tốc độ kết nối"],1],
+      [28,1,"Bức xạ Van Eck cho phép thực hiện điều gì?",["Kẻ tấn công mã hóa ổ cứng của thiết bị cho đến khi nhận được tiền chuộc","Gửi một lượng lớn gói tin để duy trì cuộc tấn công từ chối dịch vụ (DoS)","Kẻ tấn công nghe lén các thiết bị điện tử từ xa","Hạn chế quyền truy cập vào bất kỳ thiết bị vật lý nào trên mạng"],2],
+      [29,1,"Phát biểu nào sau đây mô tả chính xác nhất khái niệm \"hardening\" (củng cố bảo mật)?",["Di chuyển dữ liệu từ môi trường đám mây sang các vị trí lưu trữ vật lý","Cho phép người dùng truy cập vào mạng thông qua các thiết bị cá nhân của họ","Quá trình bảo mật hoặc thắt chặt cấu hình của một máy chủ (host) nhằm chống lại các mối đe dọa và tấn công","Loại bỏ các phần mềm không cần thiết khỏi các máy tính và thiết bị trong nhóm làm việc (workgroup)"],2],
+      [30,1,"Phát biểu nào sau đây mô tả chính xác nhất về tính sẵn sàng của mạng (network availability)?",["Bảo vệ trước các thay đổi trái phép trong khi vẫn cho phép các thay đổi hợp lệ","Bảo vệ trước các chi phí không cần thiết trong khi vẫn cho phép các khoản chi tiêu hợp lý","Bảo vệ trước tình trạng ngừng hoạt động (downtime) trong khi vẫn hỗ trợ quyền truy cập hợp lệ vào các tài nguyên","Bảo vệ trước hành vi truy cập trái phép trong khi vẫn cung cấp quyền truy cập hợp lệ"],2],
+      [31,1,"Đối với loại mối đe dọa nào mà hiện chưa có biện pháp phòng vệ?",["Zero-day (lỗ hổng chưa được biết đến)","Mã độc","Phần mềm trái phép","Hỏng hóc phần cứng"],0],
+      [32,1,"Phát biểu nào sau đây mô tả chính xác nhất về khái niệm \"không thể chối bỏ\" (nonrepudiation)?",["Ngăn không cho người dùng phủ nhận việc họ đã thực hiện một hành động nào đó.","Kiểm soát những gì người dùng được phép hoặc không được phép thực hiện.","Là bằng chứng xác thực danh tính của người dùng trước khi cho phép truy cập vào một khu vực được bảo mật.","Đảm bảo rằng mã độc không lan tràn trên mạng của doanh nghiệp."],0],
+      [33,2,"Loại tin tặc nào gây ra mối đe dọa lớn nhất vì chúng có khả năng đã tiếp cận được mục tiêu về mặt vật lý?",["Tư vấn viên","Đối thủ cạnh tranh","Người dọn dẹp (Cleaner)","Khách hàng"],0],
+      [34,2,"Hầu hết các phương thức khai thác (exploit) đều dựa trên sự tồn tại của yếu tố nào sau đây?",["Tốc độ băng thông","Con người","Các giao thức lọc","Những điểm bất thường trong hệ thống"],1],
+      [35,2,"Giai đoạn hoặc bước đầu tiên trong quy trình tấn công mạng (hacking) là gì?",["Liệt kê (Enumeration)","Xâm nhập (Penetration)","Thu thập thông tin (Reconnaissance)","Quét (Scanning)"],2],
+      [36,2,"Hình thức tấn công nào thu giữ các gói xác thực để truyền lại chúng sau đó?",["Chiếm quyền điều khiển (Hijacking)","Chèn (Insertion)","Gián đoạn (Interruption)","Phát lại (Relay)"],3],
+      [37,2,"Hình thức tấn công nào gửi một lượng dữ liệu quá lớn đến mục tiêu nhằm gây ra việc thực thi mã tùy ý?",["Tràn bộ đệm (Buffer overflow)","Phân mảnh (Fragmentation)","Chèn (Insertion)","Gián đoạn (Interruption)"],0],
+      [38,2,"Kiểu tấn công nào dựa trên việc mạo danh một máy chủ hợp lệ?",["Từ chối dịch vụ (DoS)","Phân mảnh (Fragmentation)","Chiếm quyền điều khiển (Hijacking)","Mạo danh (Spoofing)"],3],
+      [39,2,"Phương thức giao tiếp nào không bị phát hiện, không qua bộ lọc và dựa trên việc thao túng thời gian?",["Tràn bộ đệm (Buffer overflow)","Kênh ẩn (Covert channel)","Chèn dữ liệu vào hệ thống phát hiện xâm nhập (IDS insertion)","Tấn công xen giữa (Man-in-the-middle)"],1],
+      [40,2,"Kiểu tấn công nào sử dụng các phương thức phi kỹ thuật để đạt được kết quả?",["Tràn bộ đệm (Buffer overflow)","Kênh ẩn (Covert channel)","Kỹ thuật thao túng tâm lý (Social engineering)","Tiêm mã SQL (SQL injection)"],2],
+      [41,2,"Hacker khai thác yếu tố nào trong hệ thống mục tiêu?",["Một mạng máy tính ma (botnet)","Một lỗ hổng bảo mật (vulnerability)","Xác thực đa yếu tố (Multifactor authentication)","Lọc lưu lượng truy cập (Traffic filtering)"],1],
+      [42,2,"Hacker có thể thực hiện phương thức nào sau đây nếu các nỗ lực khác không thành công?",["Tràn bộ đệm (Buffer overflow)","Tấn công dự phòng (Fallback attack)","Kênh ẩn (Covert channels)","Tấn công zombie (Zombie attack)"],1],
+      [43,3,"Hành động nào sau đây nên được thực hiện như một phần của quá trình cấu hình bộ định tuyến (router)?",["Sao chép và dán cấu hình vào tất cả các bộ định tuyến và tường lửa","Bật thông báo cảnh báo (banner) cho mọi nỗ lực kết nối","Yêu cầu sử dụng SNMP v2 hoặc phiên bản cũ hơn để đảm bảo tính nhất quán","Loại bỏ tất cả các gói tin đã mã hóa nằm trong phạm vi mạng (network perimeter)"],1],
+      [44,3,"Loại tấn công nào sau đây không phải là loại tấn công nhắm vào việc sử dụng mật khẩu?",["Tấn công vét cạn (Brute-force)","Tấn công từ điển (Dictionary)","Tấn công kết hợp (Hybrid)","Tấn công đệ quy (Recursive)"],3],
+      [45,3,"Yếu tố nào sau đây là một phần của chiến lược phòng thủ theo chiều sâu (defense-in-depth)?",["Tránh các điểm lỗi duy nhất (single points of failure)","Tránh việc có nhiều thành phần dự phòng (redundancies)","Tránh loại bỏ tài khoản mặc định","Tránh sử dụng các thiết bị từ những nhà sản xuất khác nhau"],0],
+      [46,3,"Câu nào sau đây là một ví dụ về tính dự phòng?",["Tường lửa tại mỗi điểm kết nối vật lý","Sử dụng xác thực đa yếu tố","Mã hóa thông tin liên lạc bên ngoài mạng","Bộ lưu điện để không gián đoạn"],3],
+      [47,3,"Định nghĩa nào sau đây mô tả chính xác nhất khái niệm \"bảo mật thông qua sự mơ hồ\" (security through obscurity)?",["Thay đổi tên dán trên tất cả các thiết bị vật lý","Thay đổi tên logic của tất cả các thiết bị","Che giấu mạng để bảo mật cho nó","Mở rộng mạng nhằm che giấu các thiết bị riêng lẻ"],2],
+      [48,3,"Khi xem xét xác thực đa yếu tố, yếu tố nào sau đây thuộc loại \"thứ bạn sở hữu\" (something you have)?",["Quét mống mắt (iris scan)","Thẻ căn cước (ID card)","Một cụm từ được nói ra","Mật khẩu"],1],
+      [49,3,"Thuật ngữ nào sau đây thường được gọi là kiểm soát truy cập (access control)?",["Kế toán (Accounting)","Kiểm toán (Auditing)","Xác thực (Authentication)","Ủy quyền (Authorization)"],3],
+      [50,3,"Phát biểu nào sau đây là đúng khi so sánh IPv4 và IPv6?",["Việc triển khai IPv4 tốn kém hơn so với IPv6.","IPv4 tốn nhiều thời gian hơn trong quá trình tạo các gói tin (packet).","IPv4 được sử dụng ít hơn, do đó ít người biết về nó hơn.","Theo mặc định, IPv4 truyền dữ liệu dưới dạng văn bản thuần túy (plaintext)."],3],
+      [51,3,"Câu nào sau đây mô tả chính xác nhất một thiết bị mã hóa mật khẩu động?",["Thiết bị hiển thị mật khẩu ngẫu nhiên","Chip nhận dạng tần số vô tuyến (RFID)","Thẻ nhận dạng (ID)","Thẻ thông minh"],0],
+      [52,4,"Phát biểu nào sau đây là đúng về các quy tắc tường lửa (firewall rules)?",["Các quy tắc tuân theo nguyên lý: mặc định cho phép (allow by default) và từ chối dựa trên các ngoại lệ (deny by exception).","Không có quy tắc nào trên tường lửa được coi là ngoại lệ.","Tất cả các quy tắc trên tường lửa đều là các ngoại lệ.","Quy tắc cuối cùng quy định rằng bất kỳ nội dung nào không khớp với các ngoại lệ nêu trên đều được mặc định cho phép."],2],
+      [53,4,"Kiểu tấn công nào sau đây không bị ngăn chặn bởi tường lửa biên (border firewall)?",["Quét cổng (Port scans)","Lạm dụng giao thức (Protocol abuses)","Tấn công từ máy khách nội bộ nhằm vào máy chủ nội bộ","Tấn công làm tràn ngập hệ thống (Flooding attacks)"],2],
+      [54,4,"Phát biểu nào sau đây không đúng về tường lửa (firewall)?",["Tường lửa là một hệ thống xác thực.","Tường lửa có thể lọc lưu lượng truy cập.","Tường lửa có thể cung cấp các chức năng định tuyến.","Tường lửa là một thiết bị kiểm soát lưu lượng truy cập."],0],
+      [55,4,"Định nghĩa nào sau đây mô tả chính xác nhất về lọc lưu lượng truy cập vào (ingress filtering)?",["Chặn lưu lượng rời khỏi mạng","Giới hạn các hoạt động của máy chủ trong phạm vi máy chủ đó","Giám sát lưu lượng truy cập khi đi vào mạng","Từ chối mọi lưu lượng truy cập đến các cổng (port) cụ thể"],2],
+      [56,4,"Tên gọi khác của lọc gói tin động (dynamic packet filtering) là gì?",["Kiểm tra trạng thái (Stateful inspection)","Lọc gói tin tĩnh (Static packet filtering)","Lọc gói tin có cấu trúc (Structured packet filtering)","Kiểm tra tuần tự (Sequential inspection)"],0],
+      [57,4,"Phương pháp lọc nào sau đây tự động theo dõi các phiên dựa trên thời gian chờ giới hạn để cho phép các phản hồi truy vấn đến được các hệ thống nội bộ?",["Lọc ứng dụng","Kiểm tra gói tin chuyên sâu","Lọc gói tin động","Lọc gói tin tĩnh"],2],
+      [58,4,"Hình thức lọc nào sau đây cho phép truyền thông diễn ra, bất kể phiên làm việc đã được thiết lập trước đó hay chưa?",["Circuit proxy (Proxy mạch)","Dynamic packet filtering (Lọc gói tin động)","Deep packet inspection (Kiểm tra gói tin chuyên sâu)","Stateless filtering (Lọc không trạng thái)"],0],
+      [59,4,"Hoạt động nào tạo nên sự khác biệt giữa tường lửa ba cổng (triple-homed firewall) và tường lửa hai cổng (dual-homed firewall)?",["Cách ly vật lý các mạng con (subnet)","Triển khai thiết bị dưới dạng một thiết bị chuyên dụng (appliance)","Điều phối lưu lượng truy cập từ Internet vào vùng DMZ","Lọc nội dung, bao gồm cả việc xóa các tập tin đính kèm"],2],
+      [60,4,"Khi triển khai tường lửa phần mềm, số lượng tối đa tường lửa hoạt động trên một hệ thống đơn cùng một lúc là bao nhiêu?",["1","2","5","10"],0],
+      [61,4,"Phương pháp nào sau đây không phải là phương pháp lọc nội dung?",["Tên miền","Địa chỉ IP nguồn","Từ khóa trong gói tin","Tên tập tin"],1],
+      [62,5,"Đâu là hai lĩnh vực riêng biệt cần được bảo vệ bằng tường lửa?",["Quyền truy cập và các biện pháp kiểm soát","Khả năng chia sẻ tập tin và in ấn","Bảo mật mạng và giao dịch","Lưu lượng truy cập mạng diện rộng (WAN) và tín hiệu di động"],2],
+      [63,5,"Trong các lựa chọn sau, đâu không phải là một trong những loại rủi ro có sự chồng chéo trong bảo mật mạng và giao dịch?",["Dữ liệu giao dịch có thể bị chặn thu","Phần cứng máy chủ có thể gặp sự cố","Thông tin về máy chủ có thể bị truy cập","Các cá nhân không được ủy quyền có thể xâm nhập vào cấu trúc tập tin (cây tài liệu) của máy chủ"],1],
+      [64,5,"Cách nào sau đây là tốt nhất để đảm bảo tính bí mật cho các tin nhắn riêng tư?",["Gửi tin nhắn từ các tài khoản email cá nhân","Gửi tin nhắn cho tất cả mọi người để tin nhắn đó không còn mang tính riêng tư nữa","Mã hóa tin nhắn để duy trì tính riêng tư","Không gửi các tin nhắn công việc mang tính riêng tư"],2],
+      [65,5,"Câu nào sau đây mô tả chính xác nhất khái niệm không thể phủ nhận?",["Một hành động được sao chép sang nhiều hệ thống để tránh bị trùng lặp","Một hành động được ghi lại để có thể khôi phục nếu bị xóa","Một hành động được lặp lại để tránh bị trùng lặp","Một hành động không thể bị phủ nhận là đã xảy ra"],3],
+      [66,5,"Công cụ nào sau đây không phải là công cụ khắc phục sự cố cho tường lửa?",["ipconfig","ping","NAT","traceroute"],2],
+      [67,5,"Đâu không phải là chức năng của tường lửa (firewall)?",["Chặn lưu lượng truy cập trái phép từ Internet","Chặn các kết nối trái phép từ những kẻ tấn công bên ngoài","Ngăn một thiết bị sử dụng quá nhiều băng thông","Chặn thông tin nhạy cảm bị gửi ra Internet"],2],
+      [68,5,"Phương pháp nào sau đây không phải là phương pháp cài đặt pfSense?",["Truyền phát qua mạng","Ổ đĩa quang","Ổ đĩa USB","Thẻ nhớ (Memstick)"],0],
+      [69,5,"Khi lựa chọn giải pháp tường lửa, những yếu tố nào sau đây là các vấn đề bảo mật cần cân nhắc?",["Khả năng kiểm toán (Audit capabilities)","Kiểm soát đặc quyền (Privilege control)","Tốc độ làm mới (Refresh rate)","Xác thực (Authentication)"],2],
+      [70,6,"Khi nào thì reverse proxy (proxy ngược) trở nên hữu ích?",["Để cấp quyền truy cập vào các máy chủ email nội bộ cho người dùng bên ngoài","Để hỗ trợ người dùng nội bộ truy cập vào Internet công cộng","Để cho phép người dùng nội bộ truy cập vào các máy chủ web bên ngoài","Để cung cấp quyền truy cập vào một máy chủ web nội bộ cho các thực thể bên ngoài"],3],
+      [71,6,"Sự kiện nào sau đây xuất hiện trong tập tin nhật ký tường lửa, cho thấy dấu hiệu của một máy chủ trái phép (rogue host) đang hoạt động bên trong mạng nội bộ?",["Các gói tin xuất phát từ một địa chỉ nội bộ chưa được gán","Các gói tin gửi đến một cổng không xác định trên một máy chủ nội bộ","Các gói tin xuất hiện theo chuỗi, cố gắng truy cập vào một loạt các cổng","Các gói tin hoàn toàn giống hệt nhau, cùng hướng đến một mục tiêu duy nhất"],0],
+      [72,6,"Chiến lược bảo mật nào dựa trên việc thắt chặt môi trường, sao cho người dùng chỉ có thể thực hiện các nhiệm vụ được giao mà không thể làm gì khác hơn?",["Thiết lập các điểm kiểm soát (chokepoints)","Đa dạng hóa các biện pháp phòng thủ","Nguyên tắc đặc quyền tối thiểu (principle of least privilege)","Phân tách nhiệm vụ (separation of duties)"],2],
+      [73,6,"Phát biểu nào sau đây là đúng về reverse proxy (proxy ngược)?",["Máy chủ reverse proxy có thể đóng vai trò là điểm cuối cho một đường hầm (tunnel) TLS.","Reverse proxy không thể được sử dụng cùng với các trang web bảo mật.","Reverse proxy có thể được sử dụng với các VPN IPSec ở chế độ đường hầm (tunnel mode).","Reverse proxy không thể hỗ trợ các đường hầm SSL đồng thời."],0],
+      [74,6,"Đâu là đặc điểm quan trọng nhất đối với hệ điều hành của một bastion host (máy chủ pháo đài)?",["Tận dụng kiến thức quản trị hệ điều hành sẵn có","Sự thuận tiện, dễ sử dụng vốn có","Khả năng chống lại các cuộc tấn công và các nỗ lực xâm nhập","Khả năng quản trị từ xa không giới hạn"],2],
+      [75,6,"Khi cân nhắc triển khai IDS hoặc IPS, vấn đề lớn nhất là gì?",["Thất bại trong việc phát hiện điểm bất thường","Cảnh báo dương tính giả (False positives)","Cảnh báo âm tính giả (False negatives)","Không thể vận hành ở tốc độ đường truyền (wire speed)"],2],
+      [76,6,"Quan điểm bảo mật nào tập trung vào việc sử dụng tường lửa như phương tiện chính để kiểm soát thông tin liên lạc?",["Điểm nghẽn","Sự tham gia toàn diện","An toàn tuyệt đối","Mắt xích yếu nhất"],0],
+      [77,6,"Thuật ngữ nào mô tả việc triển khai nhiều mạng con (subnet) nối tiếp nhau để tách biệt các tài nguyên riêng tư (private resources) khỏi các tài nguyên công khai (public resources)?",["Diverse (Đa dạng)","Separation (Tách biệt)","N-tier (N-tầng)","DMZ"],2],
+      [78,7,"Hướng dẫn nào sau đây là quan trọng nhất đối với các quy tắc tường lửa?",["Đưa mọi địa chỉ và cổng có thể có vào một quy tắc trong tập hợp các quy tắc, nhằm đảm bảo rằng mọi loại hình giao tiếp đều được quy định cụ thể.","Đặt các quy tắc từ chối (Deny) cụ thể cho từng hệ thống riêng lẻ trước các quy tắc cho phép (Allow) áp dụng cho các dải địa chỉ bao gồm cả những hệ thống đó.","Đặt các quy tắc cho phép (Allow) chung cho từng hệ thống riêng lẻ trước các quy tắc từ chối (Deny) chung áp dụng cho các hệ thống nằm trong dải địa chỉ đó.","Đưa tất cả các quy tắc từ chối cụ thể đối với các công cụ điều khiển từ xa độc hại đã biết vào sau các quy tắc cho phép (Allow) cụ thể."],2],
+      [79,7,"Hình thức mã hóa nào cho phép tường lửa lọc dựa trên địa chỉ nguồn và đích ban đầu? (Giả sử tường lửa nằm dọc theo đường dẫn giữa các điểm cuối phiên.)",["Chế độ đường hầm","Chế độ vận chuyển","Chế độ lưu lượng","Chế độ giao dịch"],1],
+      [80,7,"Quy tắc nào sau đây là quy tắc từ chối mặc định (default-deny)?",["TCP ANY 192.168.42.0/24 ANY ANY Deny","TCP ANY ANY 192.168.42.0/24 ANY Deny","TCP ANY ANY ANY ANY Deny","DENY TCP ANY ANY ANY"],1],
+      [81,7,"Đâu là điểm yếu tiềm ẩn của tường lửa mà việc áp dụng bản vá (patch) không thể khắc phục được?",["Phân mảnh (Fragmentation)","Lỗi lập trình (Programming bug)","Lỗ hổng tràn bộ đệm (Buffer overflow vulnerability)","Tấn công từ chối dịch vụ (DoS) từ các nguồn bên ngoài"],2],
+      [82,7,"Loại hình giao tiếp nào có thể được cải thiện bằng cách sử dụng bộ nhớ đệm trên tường lửa?",["Email","Tin nhắn tức thời","Truy cập từ xa","Web"],3],
+      [83,7,"Yếu tố quan trọng nhất trong một bộ quy tắc tường lửa luôn là gì?",["Sử dụng địa chỉ cụ thể thay vì ANY","Liệt kê các ngoại lệ Deny sau các ngoại lệ Allow","Liệt kê các ngoại lệ đến (inbound) trước các ngoại lệ đi (outbound)","Liệt kê quy tắc cuối cùng là từ chối mặc định"],2],
+      [84,7,"Yếu tố nào sau đây là yếu tố chính khi thiết lập các quy tắc tường lửa?",["Băng thông","Các tác vụ nghiệp vụ","Mức lưu lượng truy cập","Sở thích của người dùng"],0],
+      [85,7,"Chính sách tường lửa không đáp ứng được điều nào sau đây?",["Hỗ trợ khắc phục sự cố","Phát hiện các thay đổi trong cài đặt đã triển khai","Đảm bảo lọc nhất quán trên toàn bộ cơ sở hạ tầng","Cân bằng tải mạng"],2],
+      [86,7,"Quy tắc tường lửa nào sau đây ngăn chặn người dùng nội bộ truy cập vào các trang FTP công cộng?",["TCP 192.168.42.0/24 ANY ANY 21 Deny","TCP ANY ANY ANY FTP Deny","TCP 21 192.168.42.0/24 ANY ANY Deny","TCP ANY ANY 192.168.42.0/24 21 Deny"],0],
+      [87,7,"Khi xây dựng một tập hợp các quy tắc, bạn nên đặt quy tắc từ chối mặc định (default-deny) ở đâu?",["Đầu tiên, trước bất kỳ quy tắc nào khác","Sau các quy tắc cho phép (Allow) cụ thể","Sau các quy tắc từ chối (Deny) cụ thể","Cuối cùng, sau tất cả các quy tắc khác"],2],
+      [88,8,"Tính năng nào trong cơ chế mã hóa chế độ đường hầm (tunnel mode) không được hỗ trợ trong cơ chế mã hóa chế độ truyền tải (transport mode)?",["Một phần cuối (footer) được thêm vào để chứa giá trị băm (hash value).","Phần dữ liệu tải (payload) được mã hóa.","Địa chỉ nguồn được mã hóa, nhưng địa chỉ đích thì không.","Phần tiêu đề (header) được mã hóa."],3],
+      [89,8,"Đâu là hai đặc điểm quan trọng nhất của cơ chế xác thực VPN?",["Đơn yếu tố và có thể phát lại (replayable)","Có khả năng mở rộng và có khả năng tương tác","Trong suốt (transparent) và hiệu quả","Có thể phát lại (replayable) và có khả năng mở rộng"],1],
+      [90,8,"Hình thức mật mã nào được sử dụng để mã hóa phần lớn dữ liệu truyền giữa các điểm cuối VPN?",["Đối xứng (Symmetric)","Băm (Hashing)","Khóa công khai (Public key)","Bất đối xứng (Asymmetric)"],0],
+      [91,8,"Trong số các loại VPN dưới đây, loại nào ngăn chặn việc lọc lưu lượng truy cập VPN?",["Edge router (Bộ định tuyến biên)","Extranet VPN","Corporate firewall (Tường lửa doanh nghiệp)","Host-to-site VPN"],2],
+      [92,8,"Khi thiết kế cơ chế ủy quyền cho các VPN và người dùng VPN, bạn nên sử dụng nguyên tắc bảo mật chính nào?",["Tin cậy phân tán (Distributed trust)","Xác thực đa yếu tố (Multifactor)","Nguyên tắc đặc quyền tối thiểu (Principle of least privilege)","Cho phép theo mặc định, từ chối theo ngoại lệ (Grant by default, deny by exception)"],2],
+      [93,8,"Công việc nào sau đây cần được thực hiện trước khi xây dựng chính sách VPN?",["Đánh giá rủi ro","Quản lý bản vá","Kiểm toán tài chính","Đào tạo nâng cao nhận thức"],0],
+      [94,8,"Vấn đề kiểm soát truy cập VPN nào có thể được thực thi thông qua xác thực VPN?",["Kiểm soát quyền truy cập vào máy in","Hạn chế quyền truy cập vào Internet","Giới hạn quyền truy cập vào các tập tin","Chặn người dùng VPN không được ủy quyền"],3],
+      [95,8,"Hình thức triển khai VPN nào yêu cầu xác thực bổ sung để truy cập các tài nguyên thông qua VPN?",["Tường lửa doanh nghiệp (Corporate firewall)","VPN kết nối giữa các mạng (Site-to-site VPN)","VPN kết nối từ máy trạm đến mạng (Host-to-site VPN)","Bộ định tuyến biên (Edge router)"],3],
+      [96,8,"Điểm khác biệt chính giữa kết nối VPN và kết nối mạng LAN là gì?",["Các yếu tố xác thực","Quyền truy cập tài nguyên","Tốc độ","Bảo mật"],2],
+      [97,8,"Đâu là một hạn chế khi triển khai VPN?",["Các mạng trung gian không an toàn.","VPN không thể chạy trên các hệ điều hành gốc.","Không thể có một VPN đáng tin cậy.","Các lỗ hổng bảo mật tồn tại tại các điểm cuối (endpoint)."],3],
+      [98,9,"Câu nào sau đây không phải là một trong ba kiến trúc triển khai VPN phổ biến nhất?",["Bỏ qua","Vùng DMZ","Kết nối nội bộ","Đã sửa đổi"],3],
+      [99,9,"Đâu không phải là mối đe dọa phổ biến đối với cả VPN phần mềm và VPN phần cứng?",["Tấn công qua cửa sau (Backdoor attack)","Tấn công từ chối dịch vụ (Denial of service)","Thiếu các bản vá lỗi (Missing patches)","Đường hầm phân tách (Split tunneling)"],3],
+      [100,9,"Đâu là một trong những lỗ hổng phổ biến nhất và dễ bị khai thác nhất trên bất kỳ thiết bị mạng phần cứng nào?",["Mật khẩu mặc định yếu","Công tắc nguồn có thể tiếp cận được","Đường hầm (tunneling) mặc định","Không có xác thực đa yếu tố"],0],
+      [101,9,"Đâu không phải là mối đe dọa phổ biến đối với cả VPN phần mềm và VPN phần cứng?",["Xác thực yếu","Bảo mật phía máy khách (client) yếu","Khóa mã hóa yếu","Tên người dùng yếu"],3],
+      [102,9,"Đâu là lợi ích của giải pháp VPN thương mại so với các giải pháp mã nguồn mở?",["Chi phí thấp hơn","Hỗ trợ sản phẩm","Linh hoạt hơn","Quyền truy cập vào mã nguồn"],1],
+      [103,9,"Mục nào sau đây không phải là một thành phần của chính sách VPN?",["Các định nghĩa","Giới thiệu","Phạm vi","Khắc phục sự cố"],3],
+      [104,9,"Phát biểu nào sau đây không phải là một thực tiễn tốt nhất về VPN?",["Sao lưu cấu hình","Cho phép phân luồng đường hầm","Áp dụng quản lý lỗ hổng bảo mật","Lựa chọn dựa trên đánh giá tốt nhất"],1],
+      [105,9,"Thuật ngữ nào sau đây dùng để chỉ mã độc xâm nhập vào mạng rồi đột ngột chuyển hướng đi sâu vào mạng bảo mật?",["Boomerang","Curving","Hairpinning","U-turning"],2],
+      [106,9,"Thuật ngữ nào dùng để chỉ một mô hình triển khai VPN, trong đó lưu lượng truy cập giữa VPN và mạng nội bộ không đi qua tường lửa?",["Triển khai thay thế (Alternative deployment)","Triển khai bỏ qua tường lửa (Bypass deployment)","Triển khai khác biệt (Differential deployment)","Triển khai kết nối nội bộ (Internally connected deployment)"],1],
+      [107,9,"Điều nào sau đây không phải là một phần của xác thực đa yếu tố?",["Something you are","Something you have","Something you know","Something you wear"],3],
+      [108,10,"IPSec hỗ trợ hai chế độ nào?",["Chuyển tiếp","Phân tán","Vận chuyển","Mã hóa"],2],
+      [109,10,"Chọn ưu điểm của SSL/TLS so với việc sử dụng IPSec VPN.",["Được triển khai phổ biến hơn trong môi trường doanh nghiệp","Yêu cầu ít quy tắc tường lửa hơn","Kiểm soát truy cập ít chi tiết (ở mức độ hạt nhân/cụ thể)","Thường có hỗ trợ ngay sau khi một hệ điều hành mới được phát hành"],1],
+      [110,10,"Giao thức nào sau đây thuộc IPSec, có chức năng thương thảo, thiết lập và quản lý các liên kết bảo mật (security associations)?",["Authentication Header (Tiêu đề xác thực)","Encapsulating Security Payload (Gói tin bảo mật được đóng gói)","Internet Key Exchange (Giao thức trao đổi khóa Internet)","Transportation Authentication (Xác thực truyền tải)"],2],
+      [111,10,"Điều nào sau đây không phải là một phần của mật mã IPSec IPv6?",["Bí mật thông tin","Xác thực nguồn gốc dữ liệu","Tính toàn vẹn dữ liệu","Dịch vụ phiên dịch"],3],
+      [112,10,"Đâu không phải là lợi ích của các môi trường SSL VPN ảo hóa?",["Tăng cường bảo mật cho các môi trường đa nhóm","Phân quyền quản lý","Tính linh hoạt cao hơn","Lắp đặt phần cứng dự phòng"],3],
+      [113,10,"Phát biểu nào sau đây là đúng về IPSec?",["Nó hỗ trợ các môi trường Windows và Linux, nhưng không hỗ trợ các hệ điều hành Apple Mac OS.","Nó cung cấp khả năng kết nối an toàn giữa các nút (node) trên mạng.","Nó được thiết lập sử dụng mã hóa 56-bit để đạt tốc độ cao.","Nó đã thay thế hoàn toàn nhu cầu sử dụng các VPN dựa trên SSL."],1],
+      [114,10,"Thành phần nào sau đây không phải là thành phần chính của giao thức SSH?",["Giao thức kết nối (Connection Protocol)","Giao thức bảo vệ gói dữ liệu (Datagram Protection Protocol)","Giao thức tầng truyền tải (Transport Layer Protocol)","Giao thức xác thực người dùng (User Authentication Protocol)"],1],
+      [115,10,"Thành phần nào sau đây được IPSec sử dụng, cung cấp khả năng bảo vệ tính toàn vẹn cho tiêu đề gói tin (packet header) và dữ liệu, cũng như thực hiện xác thực người dùng?",["Authentication Header (AH)","Encapsulating Security Payload (ESP)","Internet Key Exchange (IKE)","Secure Shell (SSH)"],0],
+      [116,10,"Đâu là hai loại NAT chính trong số các lựa chọn dưới đây?",["Động (Dynamic) và tĩnh (Static)","Chiều vào (Inbound) và chiều ra (Outbound)","Được mã hóa (Encrypted) và được lọc (Filtered)","Ẩn (Hidden) và được bảo vệ (Shielded)"],0],
+      [117,10,"Đâu không phải là lợi ích của SSL/TLS so với việc sử dụng IPSec VPN?",["Sự linh hoạt cho phía máy khách (client)","Đảm bảo thời gian hoạt động (uptime)","Chi phí thấp hơn","Không phụ thuộc vào nền tảng (platform independence)"],1],
+      [118,11,"Thuật ngữ khác để chỉ VPN là gì?",["Máy chủ bảo vệ (Bastion host)","Máy chủ chuyên dụng (Dedicated server)","Đường hầm mã hóa dữ liệu (Data-encrypted tunnel)","Vùng phi quân sự (DMZ)"],2],
+      [119,11,"Đâu là phần mềm truy cập từ xa miễn phí của Microsoft dành cho Windows Server và Windows 10?",["Remote Data Services","Remote Desktop Services","Remote Desktop System","Remote Dial-up System"],1],
+      [120,11,"Phương pháp nào sau đây là một trong những phương pháp chính để triển khai VPN truy cập từ xa?",["IKEv2","IPSec","TCP","SSH"],1],
+      [121,11,"Phát biểu nào sau đây đúng về Remote Desktop Services?",["Nó có thể lưu trữ nhiều phiên làm việc đồng thời.","Nó có thể hỗ trợ cấp địa chỉ động.","Nó có thể đồng bộ hóa nhiều máy chủ proxy.","Nó có thể thay thế các gói tin đáng ngờ bằng các gói tin an toàn."],0],
+      [122,11,"Giao thức nào sau đây không hỗ trợ việc sử dụng VPN?",["IKEv2","L2TP","NAT-T","PPTP"],2],
+      [123,11,"Sản phẩm nào sau đây có khả năng khởi động khi nhận được một \"gói tin ma thuật\" (magic packet)?",["Awaken","TimeToWork","SystemOn","Wake-on-LAN"],3],
+      [124,11,"Bạn sử dụng lệnh nào để kiểm tra xem VPN OpenVPN có đang hoạt động hay không?",["ping","openVPN","VPN on","VPN verify"],0],
+      [125,11,"Công cụ nào sau đây là phương pháp đóng gói các gói tin IPSec ESP vào trong các gói tin UDP để truyền qua các bộ định tuyến (router) hoặc tường lửa có sử dụng NAT?",["Openswan","LogMeIn","NAT-T","Protocol 50 ESP"],2],
+      [126,12,"Làm thế nào để biết tường lửa có đang hoạt động bình thường hay không?",["Xem xét tài liệu hướng dẫn","Xem xét cấu hình","Xem xét các tập tin nhật ký (log files)","Xem xét kết quả kiểm thử"],3],
+      [127,12,"Câu nào sau đây không phải là tác vụ được hoàn thành bằng cách sử dụng đường hầm?",["Cung cấp quyền truy cập cho người dùng bên ngoài vào mạng nội bộ","Vượt qua các hạn chế lọc gói tin","Đảm bảo mã hóa lưu lượng truy cập","Sử dụng các cổng mở cho các giao tiếp tiêu chuẩn"],2],
+      [128,12,"Công cụ VPN nào sau đây cung cấp hệ thống đường hầm ẩn danh, không mã hóa?",["Cryptcat","JanusVM","PacketIX VPN","Tor"],3],
+      [129,12,"Phương án nào sau đây là tốt nhất để giải quyết các sự cố xâm phạm tường lửa?",["Thêm các quy tắc bổ sung","Cài đặt lại cấu hình","Áp dụng các bản vá lỗi còn thiếu","Sử dụng phần mềm quét chống phần mềm độc hại"],2],
+      [130,12,"Một phần của quá trình khắc phục sự cố là xác định các cổng (port) đang mở. Công cụ nào sau đây hỗ trợ quét để kiểm tra xem các cổng đang mở hay đóng?",["Fport","Netstat","Nmap","Wireshark"],2],
+      [131,12,"Công cụ nào sau đây chủ yếu được sử dụng để đánh giá lỗ hổng mạng?",["Fport","Nessus","Netcat","Snort"],1],
+      [132,12,"Phương án nào sau đây không phải là phương pháp tối ưu trong quản lý tường lửa?",["Xây dựng danh mục kiểm tra (checklist)","Thiết lập chính sách bằng văn bản","Bảo đảm an toàn cho việc truy cập vật lý","Sử dụng cấu hình mặc định từ nhà cung cấp"],3],
+      [133,12,"Đâu là phương pháp thực hành tốt nhất trong việc quản lý tường lửa?",["Cài đặt thế hệ đầu tiên hoặc phiên bản phát hành đầu tiên của một sản phẩm tường lửa.","Ngay sau khi cài đặt tường lửa, hãy cài đặt các bản cập nhật hiện có từ nhà cung cấp.","Cài đặt các bản vá lỗi (patch) chưa chính thức (pre-release) lên các tường lửa đang vận hành ngay khi chúng có sẵn.","Vì các nhà cung cấp tường lửa đã kiểm thử mã nguồn để đảm bảo chất lượng, nên quản trị viên không cần phải thực hiện lại các bước kiểm thử trước khi cài đặt mã nguồn đó lên tường lửa."],1],
+      [134,12,"Công cụ nào sau đây là công cụ tốt nhất và đầu tiên nên sử dụng khi khắc phục sự cố tường lửa?",["Công cụ bấm cáp (Crimping tools)","Công cụ kiểm thử mờ (Fuzzing tools)","Thông tin (information)","Mã nguồn (Source code)"],2],
+      [135,12,"Khi phát hiện tường lửa bị xâm phạm, bước đầu tiên cần thực hiện là gì?",["Bật các cảnh báo tường lửa","Ghi lại thông tin về sự cố","Vô hiệu hóa tường lửa","Cài đặt tường lửa mới"],2],
+      [136,13,"Phương án nào sau đây không phải là phương pháp thực hành tốt nhất trong quản lý bảo mật mạng?",["Tránh truy cập từ xa","Dựa vào các biện pháp phòng thủ đơn lẻ hoặc riêng biệt","Phân tách nhiệm vụ","Nguyên tắc đặc quyền tối thiểu"],1],
+      [137,13,"Mục đích của an ninh vật lý trong một tổ chức là gì?",["Ngăn chặn các cuộc tấn công từ bên ngoài thông qua VPN","Ngăn chặn các cuộc tấn công từ bên ngoài thông qua tường lửa","Ngăn chặn việc truy cập trái phép vào cơ sở vật chất và thiết bị","Ngăn chặn việc tạo thêm các tài khoản người dùng mới"],2],
+      [138,13,"Mục đích chính của việc đánh giá sau khi kết thúc dự án (post-mortem assessment review) là gì?",["Xác định các thiết bị và ngân sách cần thiết","Rút kinh nghiệm từ những sai lầm","Cắt giảm chi phí","Tìm hiểu về sự tuân thủ"],1],
+      [139,13,"Kỹ thuật nào sau đây không được coi là một phần của quá trình đánh giá bảo mật mạng?",["Ứng phó sự cố","Quét cấu hình","Kiểm thử xâm nhập","Đánh giá lỗ hổng bảo mật"],0],
+      [140,13,"Lựa chọn nào sau đây không phải là một lỗi phổ biến cần được đưa vào chương trình đào tạo người dùng?",["Làm hỏng hoàn toàn (biến thành \"cục gạch\") máy tính của công ty","Rời khỏi máy tính khi vẫn đang đăng nhập","Cài đặt phần mềm không được phê duyệt trên máy tính của công ty","Mở các tập tin đính kèm bất ngờ từ email"],0],
+      [141,13,"Phương án nào sau đây là biện pháp bảo hiểm duy nhất chống lại việc mất dữ liệu?",["Kiểm toán","Sao lưu","Cấu hình","Mã hóa"],1],
+      [142,13,"Phát biểu nào sau đây không phải là một bước hoặc giai đoạn trong kế hoạch ứng phó sự cố?",["Thu thập thông tin (Acquisition)","Ngăn chặn (Containment)","Diệt trừ (Eradication)","Phục hồi (Recovery)"],0],
+      [143,13,"Yếu tố nào sau đây là quan trọng nhất đối với hiệu quả của một chương trình quét vi-rút?",["Băng thông khả dụng trên mạng","Sản phẩm thương mại so với mã nguồn mở","Nền tảng của công cụ quét","Tính cập nhật kịp thời của cơ sở dữ liệu nhận dạng vi-rút"],3],
+      [144,13,"Phương án nào sau đây không phải là một phần của cách tiếp cận bảo mật hoàn chỉnh và toàn diện?",["Bảo vệ các tài sản","Đào tạo người dùng","Giám sát các nỗ lực vi phạm","Triển khai xác thực đơn yếu tố"],3],
+      [145,13,"Công cụ hoặc kỹ thuật nào sau đây không phải là công cụ/kỹ thuật quản lý bảo mật mạng?",["Tài liệu ghi lại các thay đổi","Kiểm kê thiết bị","Sơ đồ tổ chức logic","Các sản phẩm từng đạt giải thưởng"],3],
+      [146,14,"Đâu không phải là lợi ích của hypervisor trong ảo hóa?",["Cải thiện hiệu năng","Khả năng hiển thị các vấn đề bảo mật","Dễ sử dụng","Kiểm tra nội dung chuyên sâu (deep-content inspection)"],3],
+      [147,14,"Phương án nào sau đây không phải là một trong những cách tốt nhất để xem xét vấn đề bảo mật từ góc độ kinh doanh?",["Tuân thủ (Compliance)","Quản trị (Governance)","Rủi ro (Risk)","Quyền hạn (Permissions)"],3],
+      [148,14,"Loại tường lửa nào sau đây không phải là loại tường lửa chuyên dụng?",["Ứng dụng","Bảo vệ dữ liệu","Động","Lai"],2],
+      [149,14,"Yếu tố nào sau đây không góp phần làm xói mòn ranh giới mạng?",["BYOD (Mang thiết bị cá nhân vào nơi làm việc)","Điện toán đám mây","VPN (Mạng riêng ảo)","Địa chỉ cơ quan"],2],
+      [150,14,"Loại tường lửa chuyên dụng nào sau đây được thiết kế để ngăn chặn rò rỉ dữ liệu?",["Ứng dụng","Bảo vệ dữ liệu","Cơ sở dữ liệu","Lai"],1],
+      [151,14,"Đặc điểm nào sau đây không phải là đặc điểm sinh trắc học?",["Dấu vân tay (Fingerprint)","Chiều cao (Height)","Mẫu mống mắt (Iris pattern)","Mẫu giọng nói (Voice pattern)"],1],
+      [152,14,"Nguyên tắc nào sau đây không phải là nguyên tắc bảo mật cốt lõi?",["Tính khả dụng (Availability)","Tính bí mật (Confidentiality)","Tính linh hoạt (Flexibility)","Tính toàn vẹn (Intergrity)"],2],
+      [153,14,"Các CIO có thể phải chịu trách nhiệm về các vi phạm an ninh trong việc tuân thủ quy định của chính phủ. Khi các CIO phàn nàn về vấn đề an ninh, điều nào sau đây là lời phàn nàn hàng đầu của họ?",["Thiếu các biện pháp","Chi phí","Thiếu tính linh hoạt","Thời gian ngừng hoạt động"],0],
+      [154,14,"Câu nào sau đây là một ví dụ về đặc điểm sinh trắc học?",["Chữ ký","Mã thông báo","Mật khẩu","Thẻ thông minh"],0],
+      [155,15,"Bộ Tư pháp Hoa Kỳ định nghĩa \"hacker\" là đối tượng nào sau đây?",["Một người truy cập vào máy tính hoặc mạng mà không có sự cho phép của chủ sở hữu","Một chuyên gia kiểm thử xâm nhập (penetration tester)","Một người sử dụng các dịch vụ điện thoại mà không thanh toán","Một người truy cập vào máy tính hoặc hệ thống mạng với sự cho phép của chủ sở hữu"],0],
+      [156,15,"Chuyên gia kiểm thử xâm nhập (penetration tester) là ai trong số những đối tượng sau đây?",["một người đột nhập vào máy tính hoặc mạng mà không có sự cho phép của chủ sở hữu","một người sử dụng các dịch vụ điện thoại mà không thanh toán chi phí","Một chuyên gia bảo mật được thuê để đột nhập vào mạng nhằm phát hiện các lỗ hổng bảo mật","Một tin tặc đột nhập vào hệ thống mà không có sự cho phép nhưng không xóa hoặc phá hủy các tập tin"],2],
+      [157,15,"Một nhóm gồm những cá nhân có các kỹ năng đa dạng, cùng phối hợp để tìm cách xâm nhập vào một mạng lưới, được gọi là gì?",["Green team (Nhóm Xanh lá)","Blue team (Nhóm Xanh dương)","Black team (Nhóm Đen)","Red team (Nhóm Đỏ)"],3],
+      [158,15,"Trước khi sử dụng phần mềm tấn công (hacking software) qua Internet, bạn nên liên hệ với bên nào sau đây?",["Nhà cung cấp sản phẩm","Nhà cung cấp phần mềm của bạn","Cơ quan thực thi pháp luật tại địa phương để kiểm tra tính tuân thủ quy định","Cục Điều tra Liên bang (FBI)"],2],
+      [159,15,"Tổ chức nào phát hành danh sách 25 lỗi phần mềm hàng đầu (Top 25)?",["SANS Institute","ISECOM","EC-Council","OPST"],0],
+      [160,15,"Phát biểu nào sau đây là không đúng với một chuyên gia kiểm thử bảo mật?",["Không cần có kỹ năng lắng nghe tốt","Kiến thức về mạng và công nghệ máy tính","Kỹ năng giao tiếp bằng lời nói và văn viết tốt","Sự quan tâm đến việc bảo mật các mạng và hệ thống máy tính"],0],
+      [161,16,"Mục đích chính của phần mềm độc hại (malware) là gì?",["Thu lợi tài chính hoặc gây phá hoại","Tìm hiểu mật khẩu","Phát hiện các cổng (port) đang mở","Xác định hệ điều hành"],0],
+      [162,16,"Một __________ máy tính dựa vào chương trình chủ để lan truyền khắp mạng lưới.",["sâu (worm)","vi-rút (virus)","chương trình (program)","công cụ dò bắt gói tin (sniffer)"],1],
+      [163,16,"Một hình thức khai thác tấn công các hệ thống máy tính bằng cách chèn mã thực thi vào các vùng bộ nhớ — hệ quả từ việc viết mã kém chất lượng — được gọi là gì?",["Tràn bộ đệm (Buffer overflow)","Chương trình Trojan","Virus","Sâu máy tính (Worm)"],0],
+      [164,16,"Loại mã khai thác nào sau đây có thể ẩn giấu phần mã độc gây hại bên trong một ứng dụng hoặc trò chơi hợp lệ?",["Trojan","Virus macro","Sâu máy tính (Worm)","Tràn bộ đệm (Buffer overflow)"],0],
+      [165,16,"Loại nào sau đây không tự gắn vào một chương trình chủ (host) nhưng vẫn có khả năng tự sao chép chính nó?",["Worm (Sâu máy tính)","Virus","Trojan","Buffer overflow (Tràn bộ đệm)"],0],
+      [166,16,"Ví dụ nào sau đây là một ngôn ngữ lập trình macro?",["C11","Shell","Basic","Visual Basic for Applications"],3],
+      [167,16,"Một thành phần phần mềm hoặc phần cứng ghi lại từng phím mà người dùng nhấn được gọi là gì?",["Key sniffer","Keylogger","Trojan","Buffer overflow"],1],
+      [168,16,"Loại tấn công mạng nào dựa vào việc nhiều máy chủ cùng tham gia tấn công vào một hệ thống máy chủ đích?",["Tấn công Trojan","Tràn bộ đệm (Buffer overflow)","Tấn công từ chối dịch vụ (Denial-of-service attack)","Tấn công từ chối dịch vụ phân tán (Distributed denial-of-service attack)"],3],
+      [169,16,"Kiểu khai thác nào được sử dụng để nâng cao quyền hạn của kẻ tấn công bằng cách chèn mã thực thi vào bộ nhớ của máy tính?",["Trojan","Tràn bộ đệm (Buffer overflow)","Ping of Death","Biến thiên bộ đệm (Buffer variance)"],1],
+      [170,16,"Thành phần nào có thể được sử dụng để giảm nguy cơ Trojan hoặc rootkit gửi thông tin từ máy tính bị tấn công đến một máy chủ từ xa?",["Bộ giải mã Base-64","Phần mềm ghi lại thao tác phím (Keylogger)","Telnet","Tường lửa (Firewall)"],3],
+      [171,16,"Để giảm nguy cơ bị virus tấn công vào mạng, bạn nên thực hiện những hành động nào sau đây?",["Sử dụng phần mềm diệt virus.","Hướng dẫn người dùng về việc mở các tập tin đính kèm từ email đáng ngờ.","Cập nhật thường xuyên các tập tin nhận dạng virus (virus signature files).","Tất cả các phương án trên."],3],
+      [172,16,"Phương thức chính nào khiến phần mềm độc hại xâm nhập vào một tổ chức?",["Thiết bị lưu trữ USB","Email","Tràn bộ đệm (buffer overflow)","Cửa hậu (backdoor)"],1],
+      [173,16,"Một đoạn mã khai thác (exploit) tạo điều kiện cho kẻ tấn công có thêm phương thức khác để xâm nhập vào mạng trong tương lai được gọi là gì?",["Rootkit","Worm (Sâu máy tính)","Backroot","Backend"],0],
+      [174,16,"Đâu là nơi phù hợp để bắt đầu tìm kiếm các lỗ hổng bảo mật trong các sản phẩm của Microsoft?",["Các trang web về hack","Các bản tin bảo mật của Microsoft (Microsoft Security Bulletins)","Các thông tin về lỗ hổng bảo mật trên các nhóm tin (newsgroup)","Tài liệu hướng dẫn sử dụng"],1],
+      [175,17,"Loại giao thức định tuyến nào chỉ thông báo các đường dẫn mới cho các bộ định tuyến khác trong mạng?",["Giao thức định tuyến trạng thái đường liên kết (Link-state routing protocol)","Giao thức bảng định tuyến (Routing table protocol)","Giao thức định tuyến vectơ đường dẫn (Path-vector routing protocol)","Giao thức định tuyến vectơ khoảng cách (Distance-vector routing protocol)"],0],
+      [176,17,"Thành phần nào sau đây của Cisco lưu trữ cấu hình đang chạy (running configuration), bảng định tuyến và các bộ đệm (buffer) của bộ định tuyến (router)?",["NVRAM","RAM","ROM","Bộ nhớ Flash (Flash memory)"],1],
+      [177,17,"Nếu bộ nhớ flash của bộ định tuyến (router) Cisco bị hỏng, bộ định tuyến có thể khởi động từ thành phần nào sau đây?",["ROM","NVRAM","RAM","CD-ROM"],0],
+      [178,17,"Công cụ nào sau đây mô tả một công cụ thu thập nhật ký và cảnh báo từ nhiều thiết bị để phân tích bảo mật?",["Hệ thống quản lý nhật ký (LMS)","Hệ thống quản lý thông tin và sự kiện bảo mật (SIEM)","Hệ thống ngăn chặn xâm nhập dựa trên mạng (Network-based IPS)","Honeypot"],1],
+      [179,17,"Phát biểu nào sau đây mô tả không đúng mục đích chính của tường lửa (firewall)?",["Kiểm soát lưu lượng truy cập đi vào và rời khỏi mạng.","Ngăn chặn một số ứng dụng nhất định chạy.","Bảo vệ các phân đoạn mạng nội bộ.","Ngăn chặn việc khởi tạo dữ liệu điều khiển (command-and-control) từ bên trong mạng."],1],
+      [180,17,"Tường lửa sử dụng cơ chế nào sau đây để che giấu cấu trúc mạng nội bộ khỏi người dùng bên ngoài?",["Lọc gói tin (Packet filtering)","SPI","ACL","NAT"],3],
+      [181,17,"Tường lửa kiểm tra gói tin có trạng thái (stateful packet inspection firewall) theo dõi các kết nối mạng bằng cách sử dụng thành phần nào sau đây?",["Bảng trạng thái (state table)","Logic mờ (fuzzy logic)","Nguyên tắc đặc quyền tối thiểu (least-privileges principle)","Luồng gói tin tự trị (autonomous packet flow)"],0],
+      [182,17,"Một tường lửa chặn phiên kết nối Telnet rời khỏi mạng thông qua cổng TCP 443 sử dụng cơ chế nào sau đây?",["Kiểm tra trạng thái (Stateful inspection)","Kiểm tra không trạng thái (Stateless inspection)","Kiểm tra cấp thấp (Low-level inspection)","Kiểm tra lớp ứng dụng (Application layer inspection)"],3],
+      [183,17,"Các bộ lọc web có thể ngăn chặn loại hoạt động độc hại nào?",["Tấn công DDoS","Quét SYN (SYN scan)","Tải xuống tự động (Drive-by download)","Tấn công tràn ngập UDP (UDP flood)"],2],
+      [184,17,"Vùng phi quân sự (DMZ) còn được gọi là gì trong các tên gọi sau?",["Mạng biên (Perimeter network)","Mạng có trạng thái (Stateful network)","Mạng không trạng thái (Stateless network)","Bẫy mật (Honeypot)"],0],
+      [185,17,"Phương án nào sau đây mô tả một nhóm các chuyên gia có nhiệm vụ phát hiện và ứng phó với các sự cố bảo mật?",["Đội ứng cứu khẩn cấp máy tính (Computer Emergency Response Team - CERT)","Trung tâm điều hành mạng (Network Operations Center - NOC)","Nhóm đảm bảo dữ liệu (Data Assurance Group)","Trung tâm điều hành bảo mật (Security Operations Center - SOC)"],3],
+      [186,17,"Loại IDS nào có thể gửi danh sách truy cập (access list) tới bộ định tuyến (router) hoặc tường lửa (firewall) khi phát hiện hành vi xâm nhập trên mạng?",["Hệ thống chủ động (Active system)","Hệ thống thụ động (Passive system)","Hệ thống tường lửa (Firewall system)","Hệ thống dựa trên máy chủ (Host-based system)"],0],
+      [187,17,"Một \"honeypot\" (bẫy mật) có thể được sử dụng trong mạng vì lý do nào sau đây là không đúng?",["Dụ dỗ hoặc bẫy tin tặc để có thể thông báo cho cơ quan thực thi pháp luật.","Thu thập thông tin về các cuộc tấn công và mối đe dọa mới.","Đánh lạc hướng tin tặc, ngăn chúng tấn công vào các tài nguyên mạng hợp pháp.","Bảo vệ vùng DMZ khỏi các cuộc tấn công từ bên trong."],3]
+    ];
+
+    const STORAGE_KEY = "netsec_mobile_quiz_v1";
+    const LETTERS = ["A", "B", "C", "D"];
+
+    let state = {
+      view: "quiz",
+      mode: "practice",
+      selectedTopics: TOPICS.map((_, i) => i),
+      shuffleQ: false,
+      shuffleOpt: false,
+      countLimit: "all",
+      deck: [],
+      currentIdx: 0,
+      answers: {},
+      examSubmitted: false,
+      streak: 0,
+      wrongPool: [],
+      bookmarks: [],
+      flashcardRevealed: false,
+      flashcardResults: {},
+      theme: "dark"
+    };
+
+    let setupTempMode = "practice";
+
+    function loadPersisted() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (Array.isArray(p.wrongPool)) state.wrongPool = p.wrongPool;
+          if (Array.isArray(p.bookmarks)) state.bookmarks = p.bookmarks;
+          if (p.autoNext !== undefined) document.getElementById("chk-auto-next").checked = !!p.autoNext;
+          if (p.theme === "light") {
+            state.theme = "light";
+            document.documentElement.classList.add("light");
+            document.getElementById("btn-theme").textContent = "🌙";
+          }
+        }
+      } catch (e) {}
+    }
+
+    function savePersisted() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          wrongPool: state.wrongPool,
+          bookmarks: state.bookmarks,
+          autoNext: document.getElementById("chk-auto-next").checked,
+          theme: state.theme
+        }));
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.documentElement.classList.toggle("light", state.theme === "light");
+      document.getElementById("btn-theme").textContent = state.theme === "light" ? "🌙" : "☀️";
+      savePersisted();
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildDeck(sourceRaw, shuffleQ, shuffleOpt, countLimit) {
+      let items = sourceRaw.map(([id, topicIdx, q, opts, correctIdx]) => {
+        if (!shuffleOpt) return { id, topicIdx, q, options: [...opts], correctIdx };
+        const indexed = opts.map((text, idx) => ({ text, isCorrect: idx === correctIdx }));
+        const shuffled = shuffleArray(indexed);
+        return { id, topicIdx, q, options: shuffled.map(x => x.text), correctIdx: shuffled.findIndex(x => x.isCorrect) };
+      });
+      if (shuffleQ) items = shuffleArray(items);
+      if (countLimit !== "all") {
+        const n = parseInt(countLimit, 10);
+        if (!isNaN(n) && n > 0) items = items.slice(0, n);
+      }
+      return items;
+    }
+
+    function startQuiz(sourceRaw = null) {
+      const base = sourceRaw || RAW_QUESTIONS.filter(q => state.selectedTopics.includes(q[1]));
+      state.deck = buildDeck(base, state.shuffleQ, state.shuffleOpt, sourceRaw ? "all" : state.countLimit);
+      state.currentIdx = 0;
+      state.answers = {};
+      state.examSubmitted = false;
+      state.streak = 0;
+      state.flashcardRevealed = false;
+      state.flashcardResults = {};
+      setView("quiz");
+      renderAll();
+    }
+
+    function resetSession() {
+      state.answers = {};
+      state.examSubmitted = false;
+      state.streak = 0;
+      state.currentIdx = 0;
+      state.flashcardRevealed = false;
+      state.flashcardResults = {};
+      renderAll();
+    }
+
+    function setView(view) {
+      state.view = view;
+      document.getElementById("view-quiz").classList.toggle("hidden", view !== "quiz");
+      document.getElementById("stats-strip").classList.toggle("hidden", view !== "quiz");
+      document.getElementById("bottom-bar").classList.toggle("hidden", view !== "quiz");
+      document.getElementById("view-bank").classList.toggle("hidden", view !== "bank");
+      document.getElementById("nav-quiz").className = "btn " + (view === "quiz" ? "btn-primary" : "");
+      document.getElementById("nav-bank").className = "btn " + (view === "bank" ? "btn-primary" : "");
+      if (view === "bank") renderBank();
+    }
+
+    function renderAll() {
+      renderStats();
+      renderQuestion();
+      renderGrid();
+      document.getElementById("wrong-pool-count").textContent = state.wrongPool.length;
+      document.getElementById("bookmark-pool-count").textContent = state.bookmarks.length;
+    }
+
+    function renderStats() {
+      const modeNames = { practice: "Ôn tập", exam: "Thi thử", flashcard: "Flashcard" };
+      document.getElementById("stat-mode").textContent = modeNames[state.mode];
+      const total = state.deck.length;
+      let answered = 0, correct = 0, wrong = 0;
+      if (state.mode === "flashcard") {
+        const vals = Object.values(state.flashcardResults);
+        answered = vals.length;
+        correct = vals.filter(Boolean).length;
+        wrong = vals.filter(v => !v).length;
+      } else {
+        Object.entries(state.answers).forEach(([idx, optIdx]) => {
+          answered++;
+          if (state.mode === "practice" || state.examSubmitted) {
+            if (state.deck[idx] && state.deck[idx].correctIdx === optIdx) correct++;
+            else wrong++;
+          }
+        });
+      }
+      document.getElementById("stat-progress").textContent = `${answered} / ${total}`;
+      document.getElementById("stat-correct").textContent = (state.mode === "exam" && !state.examSubmitted) ? "—" : correct;
+      document.getElementById("stat-wrong").textContent = (state.mode === "exam" && !state.examSubmitted) ? "—" : wrong;
+      document.getElementById("stat-streak").textContent = state.streak;
+      const graded = correct + wrong;
+      const acc = graded > 0 ? Math.round((correct / graded) * 100) : 0;
+      document.getElementById("stat-accuracy").textContent = (state.mode === "exam" && !state.examSubmitted) ? "—" : `${acc}%`;
+
+      const banner = document.getElementById("exam-result-banner");
+      if (state.mode === "exam" && state.examSubmitted) {
+        banner.classList.remove("hidden");
+        document.getElementById("exam-score-text").textContent = `${correct} / ${total} câu đúng (${total ? Math.round((correct / total) * 100) : 0}%)`;
+      } else {
+        banner.classList.add("hidden");
+      }
+      document.getElementById("btn-submit-exam").classList.toggle("hidden", !(state.mode === "exam" && !state.examSubmitted));
+    }
+
+    function renderQuestion() {
+      const total = state.deck.length;
+      if (total === 0) {
+        document.getElementById("q-text").textContent = "Chưa có câu hỏi nào. Hãy bấm '⚙ Đề thi' để chọn chuyên đề.";
+        document.getElementById("options-container").innerHTML = "";
+        return;
+      }
+      const item = state.deck[state.currentIdx];
+      document.getElementById("q-badge").textContent = `Câu ${state.currentIdx + 1} / ${total}`;
+      document.getElementById("q-topic").textContent = TOPICS[item.topicIdx];
+      document.getElementById("q-orig-num").textContent = `#${item.id}`;
+      document.getElementById("q-text").textContent = item.q;
+
+      const isBm = state.bookmarks.includes(item.id);
+      const bmBtn = document.getElementById("btn-bookmark");
+      bmBtn.textContent = isBm ? "★ Đã lưu" : "☆ Lưu";
+      bmBtn.style.color = isBm ? "var(--warning)" : "var(--text)";
+
+      const optC = document.getElementById("options-container");
+      const flashC = document.getElementById("flashcard-container");
+      const fb = document.getElementById("q-feedback");
+
+      if (state.mode === "flashcard") {
+        optC.classList.add("hidden");
+        flashC.classList.remove("hidden");
+        fb.classList.add("hidden");
+        document.getElementById("btn-flashcard-reveal").classList.toggle("hidden", state.flashcardRevealed);
+        document.getElementById("flashcard-answer").classList.toggle("hidden", !state.flashcardRevealed);
+        document.getElementById("flashcard-answer-text").textContent = `${LETTERS[item.correctIdx]}. ${item.options[item.correctIdx]}`;
+      } else {
+        optC.classList.remove("hidden");
+        flashC.classList.add("hidden");
+        const chosen = state.answers[state.currentIdx];
+        const showCorrection = (state.mode === "practice" && chosen !== undefined) || (state.mode === "exam" && state.examSubmitted);
+        const disabled = (state.mode === "practice" && chosen !== undefined) || (state.mode === "exam" && state.examSubmitted);
+
+        optC.innerHTML = item.options.map((opt, idx) => {
+          let cls = "";
+          if (showCorrection) {
+            if (idx === item.correctIdx) cls = "correct";
+            else if (idx === chosen) cls = "wrong";
+          } else if (idx === chosen) {
+            cls = "selected";
+          }
+          return `<button class="opt-btn ${cls}" onclick="chooseOption(${idx})" ${disabled ? "disabled" : ""}>
+            <span class="opt-letter">${LETTERS[idx]}</span>
+            <span style="flex:1">${escapeHtml(opt)}</span>
+          </button>`;
+        }).join("");
+
+        if (showCorrection) {
+          fb.classList.remove("hidden");
+          if (chosen === item.correctIdx) {
+            fb.className = "feedback ok";
+            fb.textContent = `✓ Chính xác! Đáp án là ${LETTERS[item.correctIdx]}.`;
+          } else if (chosen === undefined) {
+            fb.className = "feedback warn";
+            fb.textContent = `Chưa trả lời. Đáp án đúng: ${LETTERS[item.correctIdx]}. ${item.options[item.correctIdx]}`;
+          } else {
+            fb.className = "feedback bad";
+            fb.textContent = `✗ Sai rồi. Đáp án đúng: ${LETTERS[item.correctIdx]}. ${item.options[item.correctIdx]}`;
+          }
+        } else {
+          fb.classList.add("hidden");
+        }
+      }
+      document.getElementById("btn-prev").disabled = state.currentIdx === 0;
+      document.getElementById("btn-next").disabled = state.currentIdx >= total - 1;
+    }
+
+    function renderGrid() {
+      const total = state.deck.length;
+      const done = state.mode === "flashcard" ? Object.keys(state.flashcardResults).length : Object.keys(state.answers).length;
+      document.getElementById("nav-summary").textContent = `${done}/${total}`;
+      document.getElementById("question-grid").innerHTML = state.deck.map((item, idx) => {
+        let cls = idx === state.currentIdx ? "cur " : "";
+        if (state.mode === "flashcard") {
+          if (state.flashcardResults[idx] === true) cls += "ok";
+          else if (state.flashcardResults[idx] === false) cls += "bad";
+        } else {
+          const c = state.answers[idx];
+          if (c !== undefined) {
+            if (state.mode === "exam" && !state.examSubmitted) cls += "picked";
+            else if (c === item.correctIdx) cls += "ok";
+            else cls += "bad";
+          }
+        }
+        const pin = state.bookmarks.includes(item.id) ? `<span class="bm-pin"></span>` : "";
+        return `<button class="q-dot ${cls}" onclick="jumpTo(${idx})">${idx + 1}${pin}</button>`;
+      }).join("");
+    }
+
+    function chooseOption(optIdx) {
+      if (!state.deck.length) return;
+      if (state.mode === "practice" && state.answers[state.currentIdx] !== undefined) return;
+      if (state.mode === "exam" && state.examSubmitted) return;
+      const item = state.deck[state.currentIdx];
+      state.answers[state.currentIdx] = optIdx;
+      if (state.mode === "practice") {
+        if (optIdx === item.correctIdx) {
+          state.streak++;
+          state.wrongPool = state.wrongPool.filter(id => id !== item.id);
+          if (document.getElementById("chk-auto-next").checked && state.currentIdx < state.deck.length - 1) {
+            renderAll();
+            setTimeout(() => { if (state.answers[state.currentIdx] === item.correctIdx) nextQuestion(); }, 420);
+            savePersisted();
+            return;
+          }
+        } else {
+          state.streak = 0;
+          if (!state.wrongPool.includes(item.id)) state.wrongPool.push(item.id);
+        }
+        savePersisted();
+      }
+      renderAll();
+    }
+
+    function submitExam() {
+      state.examSubmitted = true;
+      state.deck.forEach((item, idx) => {
+        if (state.answers[idx] === item.correctIdx) state.wrongPool = state.wrongPool.filter(id => id !== item.id);
+        else if (!state.wrongPool.includes(item.id)) state.wrongPool.push(item.id);
+      });
+      savePersisted();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function revealFlashcard() { state.flashcardRevealed = true; renderQuestion(); }
+    function markFlashcard(ok) {
+      const item = state.deck[state.currentIdx];
+      state.flashcardResults[state.currentIdx] = ok;
+      if (ok) { state.streak++; state.wrongPool = state.wrongPool.filter(id => id !== item.id); }
+      else { state.streak = 0; if (!state.wrongPool.includes(item.id)) state.wrongPool.push(item.id); }
+      savePersisted();
+      if (state.currentIdx < state.deck.length - 1) { state.currentIdx++; state.flashcardRevealed = false; }
+      renderAll();
+    }
+    function jumpTo(i) { state.currentIdx = i; state.flashcardRevealed = false; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    function prevQuestion() { if (state.currentIdx > 0) jumpTo(state.currentIdx - 1); }
+    function nextQuestion() { if (state.currentIdx < state.deck.length - 1) jumpTo(state.currentIdx + 1); }
+    function toggleBookmark() {
+      const item = state.deck[state.currentIdx];
+      if (!item) return;
+      state.bookmarks = state.bookmarks.includes(item.id) ? state.bookmarks.filter(x => x !== item.id) : [...state.bookmarks, item.id];
+      savePersisted(); renderAll();
+    }
+    function practiceWrongPool() {
+      if (!state.wrongPool.length) return alert("Chưa có câu làm sai!");
+      state.mode = "practice"; startQuiz(RAW_QUESTIONS.filter(q => state.wrongPool.includes(q[0])));
+    }
+    function practiceBookmarkedPool() {
+      if (!state.bookmarks.length) return alert("Chưa lưu câu nào!");
+      state.mode = "practice"; startQuiz(RAW_QUESTIONS.filter(q => state.bookmarks.includes(q[0])));
+    }
+    function filterWrongAfterExam() {
+      const ids = state.deck.filter((item, idx) => state.answers[idx] !== item.correctIdx).map(x => x.id);
+      if (!ids.length) return alert("Bạn làm đúng hết rồi!");
+      state.mode = "practice"; startQuiz(RAW_QUESTIONS.filter(q => ids.includes(q[0])));
+    }
+
+    function initBankTopics() {
+      const sel = document.getElementById("bank-topic-filter");
+      TOPICS.forEach((t, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `${idx + 1}. ${t}`;
+        sel.appendChild(opt);
+      });
+    }
+    function renderBank() {
+      const kw = (document.getElementById("bank-search").value || "").trim().toLowerCase();
+      const tv = document.getElementById("bank-topic-filter").value;
+      const hide = document.getElementById("bank-hide-answer").checked;
+      const list = RAW_QUESTIONS.filter(([id, tIdx, q, opts]) => {
+        if (tv !== "ALL" && String(tIdx) !== tv) return false;
+        if (!kw) return true;
+        if (String(id) === kw || `#${id}` === kw) return true;
+        return q.toLowerCase().includes(kw) || opts.some(o => o.toLowerCase().includes(kw));
+      });
+      document.getElementById("bank-list").innerHTML = list.length ? list.map(([id, tIdx, q, opts, cIdx]) => `
+        <div class="card">
+          <div style="font-size:11px;color:var(--primary);font-weight:700;">Câu ${id} • ${escapeHtml(TOPICS[tIdx])}</div>
+          <div style="font-size:14px;font-weight:700;margin:6px 0 8px;">${escapeHtml(q)}</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${opts.map((o, i) => {
+              const isAns = i === cIdx && !hide;
+              return `<div style="font-size:13px;padding:7px 10px;border-radius:8px;border:1px solid ${isAns ? "var(--success)" : "var(--border)"};background:${isAns ? "rgba(34,197,94,0.12)" : "var(--card-2)"};color:${isAns ? "var(--success)" : "var(--text)"};font-weight:${isAns ? "700" : "400"}">${LETTERS[i]}. ${escapeHtml(o)}</div>`;
+            }).join("")}
+          </div>
+        </div>
+      `).join("") : `<div class="card" style="text-align:center;color:var(--muted);">Không tìm thấy câu nào.</div>`;
+    }
+
+    function openSetupModal() {
+      setupTempMode = state.mode; selectSetupMode(setupTempMode);
+      document.getElementById("setup-count").value = state.countLimit;
+      document.getElementById("setup-shuffle-q").checked = state.shuffleQ;
+      document.getElementById("setup-shuffle-opt").checked = state.shuffleOpt;
+      document.getElementById("setup-topics-list").innerHTML = TOPICS.map((t, idx) => {
+        const cnt = RAW_QUESTIONS.filter(q => q[1] === idx).length;
+        const chk = state.selectedTopics.includes(idx) ? "checked" : "";
+        return `<label class="row" style="font-size:13px;cursor:pointer;"><input type="checkbox" class="setup-topic-cb" value="${idx}" ${chk} /><span style="flex:1">${idx + 1}. ${escapeHtml(t)} (${cnt})</span></label>`;
+      }).join("");
+      document.getElementById("setup-modal").classList.remove("hidden");
+    }
+    function closeSetupModal() { document.getElementById("setup-modal").classList.add("hidden"); }
+    function selectSetupMode(m) {
+      setupTempMode = m;
+      ["practice", "exam", "flashcard"].forEach(k => document.getElementById(`setup-mode-${k}`).className = "mode-card" + (k === m ? " active" : ""));
+    }
+    function toggleAllTopics(f) { document.querySelectorAll(".setup-topic-cb").forEach(c => c.checked = f); }
+    function applySetupAndStart() {
+      const checked = Array.from(document.querySelectorAll(".setup-topic-cb:checked")).map(c => parseInt(c.value, 10));
+      if (!checked.length) return alert("Chọn ít nhất 1 chuyên đề!");
+      state.mode = setupTempMode;
+      state.selectedTopics = checked;
+      state.countLimit = document.getElementById("setup-count").value;
+      state.shuffleQ = document.getElementById("setup-shuffle-q").checked;
+      state.shuffleOpt = document.getElementById("setup-shuffle-opt").checked;
+      closeSetupModal(); startQuiz();
+    }
+    function escapeHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+    document.getElementById("chk-auto-next").addEventListener("change", savePersisted);
+    loadPersisted(); initBankTopics(); startQuiz();
+  </script>
+</body>
+</html>
